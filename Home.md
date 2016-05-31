@@ -1,27 +1,25 @@
 # Galileo Gen2 I2C Bus Example
 
-## Introduction
-
-This document describes an example program that demonstrates the use of I2C Bus on an Intel Galileo Gen2 board.  It uses the VxWorks-7 I2C interface to control a I2C LCD display.
+This example program demonstrates the use of the I2C bus on an Intel Galileo Gen 2 board. It uses the VxWorks 7 I2C interface to control an I2C LCD display.
 
 ## Required Hardware
 
-In order to run this example you need:
+* an Intel Galileo Gen 2 board connected to the Helix App Cloud
+* a [Grove Base Shield](http://www.seeedstudio.com/depot/Grove-Base-Shield-p-754.html) plugged into the Galileo expansion connector
+* a [Grove RGB LCD](http://www.seeedstudio.com/depot/Grove-LCD-RGB-Backlight-p-1643.html) plugged into one of the I2C connectors on the Grove base shield
 
-* Intel Galileo Gen2 board connected to the Helix Application Cloud.
-* A [Grove Base Shield](http://www.seeedstudio.com/depot/Grove-Base-Shield-p-754.html) plugged into the Galileo expansion connector
-* A [Grove RGB LCD](http://www.seeedstudio.com/depot/Grove-LCD-RGB-Backlight-p-1643.html) plugged into one of the I2C connectors of the Grove Base Shield
+## Before you Begin
 
-Connect the supplied cable (not shown) between any one of the I2C ports (highlighted) and the LCD.
+* Connect the supplied cable (not shown) between any one of the I2C ports (highlighted) and the LCD.
 
 ![](https://github.com/wind-river-vxworks7/vxw-galileo2-i2c-app/blob/master/images/intel-galileo-gen2-i2c.png)
 
-
 ## Create the Project
 
-From the Helix App Cloud select __Create new project__. When the dialog box appears, enter a __Project name__, and select the _GalileoI2C_ example from the drop-down of __Project templates__.
+1. From Helix App Cloud, select **Create new project**. 
+2. When the dialog box appears, enter a project name, and select the **Galileo I2C** example from the Project templates drop-down.
 
-## Example Walk Through
+## Description
 
 The Grove RGB LCD has two I2C controllers on it, one for the Hitachi HD44780 LCD itself and another for the NXP PCA9633 RGB LED controller. They are setup as follows
 
