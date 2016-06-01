@@ -30,6 +30,8 @@ The Grove RGB LCD has two I2C controllers on it, one for the Hitachi HD44780 LCD
 
 The I2C related functions are included in the **lcdutils.c** file. The **main()** function makes a variety of calls into the functions in **lcdutils.c** to control the LCD and backlight.  
 
+## Procedure
+
 ### Step 1: Open the I2C Devices
 
 The example creates two file descriptors; **lcd_fd** for the LCD device and **rgb_fd** for the RGB device. Each file descriptor requires two operations to set it up. The first operation gets a file descriptor. The second operation sets the I2C slave address for the descriptor. In this example, this is done using the **lcd_open( )** function as follows:
