@@ -21,18 +21,18 @@ This example program demonstrates the use of the I2C bus on an Intel Galileo Gen
 
 ## Description
 
-The Grove RGB LCD has two I2C controllers on it, one for the Hitachi HD44780 LCD itself and another for the NXP PCA9633 RGB LED controller. They are setup as follows
+The Grove RGB LCD has two I2C controllers on it, one for the Hitachi HD44780 LCD itself and another for the NXP PCA9633 RGB LED controller. The setup is as follows:
 
 | Device | I2C Address|
 |:--------:|:-------:|
 |LCD       | 0x3e    | 
 |RGB       | 0x60    |
 
-The I2C related functions are all in the file lcdutils.c.  The main() program makes a variety of calls into functions in lcdutils.c to control the LCD and backlight.  
+The I2C related functions are included in the **lcdutils.c** file. The **main()** function makes a variety of calls into the functions in **lcdutils.c** to control the LCD and backlight.  
 
-### Step 1 - Open the I2C devices
+### Step 1: Open the I2C Devices
 
-The example will create two file descriptors, `lcd_fd` for the LCD device and `rgb_fd`  for the RGB device. Each file descriptor requires two operations to set it up.  One to get a file descriptor and another to set the I2C slave address for that descriptor.  The example does this all in the `lcd_open()` function:
+The example creates two file descriptors; **lcd_fd** for the LCD device and **rgb_fd** for the RGB device. Each file descriptor requires two operations to set it up. The first operation gets a file descriptor. The second operation sets the I2C slave address for the descriptor. In this example, this is done using the **lcd_open( )** function as follows:
 
 ``` cpp
 static int lcd_fd;
@@ -60,9 +60,9 @@ int lcd_open()
     return(0);
    } 
 ```
-### Step 2 - Write single byte commands
+### Step 2: Write Single Byte Commands
 
-The LCD controller accepts single byte commands to control characteristics of the device such as cursor mode, cursor position, etc.  The example program uses the `lcd_command()` function to send these.  However, a complete I2C write operation has at least 3 parts.  A device address, a device register offset, and a data value.  The device address is already built into the file descriptor.  We need to create a short packet with the register offset (0x00 in this case) and the data value.
+The LCD controller accepts single byte commands to control characteristics of the device such as cursor mode, cursor position, and so forth. This example uses the **lcd_command( )** function to send these single byte commands. However, a complete I2C write operation has at least 3 parts; a device address, a device register offset, and a data value. The device address is already built into the file descriptor. However, you need to create a short packet with the register offset (0x00 in this case) and the data value.
 
 ``` cpp
    void lcd_command(unsigned char value)
@@ -80,9 +80,9 @@ The LCD controller accepts single byte commands to control characteristics of th
 ```
 
 
-### Step 3 - Writing multi-byte messages
+### Step 3: Write Multi-Byte Messages
 
-Just as in single byte commands, the I2C bus expects at least 3 bytes in a packet.  In the case of the LCD controller, writing to its display (DDRAM) requires us to set the register offset (0x40) and the data string.  We don't have to set the DDRAM offset for each byte written.  The LCD controller will auto-increment the DDRAM address for multi-byte writes.
+Just as in single byte commands, the I2C bus expects at least 3 bytes in a packet. In the case of the LCD controller, to write to its display (DDRAM), you must set the register offset (0x40) and the data string. You do not need to set the DDRAM offset for each byte written. The LCD controller auto-increments the DDRAM address for multi-byte writes.
 
 ``` cpp
 void lcd_write(unsigned char *value, int len)
@@ -106,9 +106,9 @@ void lcd_write(unsigned char *value, int len)
     ....
 ```
 
-### Step 4 - Setting the Backlight Color
+### Step 4: Set the Backlight Color
 
-The `lcd_set_color()` function sets the backlight color of the device.  We've included it here because it is a good example of writing a sequence of bytes to a I2C device.  Otherwise, it is not all that different from the `lcd_command()` function:
+The **lcd_set_color( )** function sets the backlight color of the device. The function is included in this example because it illustrates writing a sequence of bytes to an I2C device. Otherwise, it is not that different from the **lcd_command( )** function. 
 
 ``` cpp
 void lcd_set_color(unsigned char red, unsigned char green, unsigned char blue)
@@ -149,15 +149,14 @@ void lcd_set_color(unsigned char red, unsigned char green, unsigned char blue)
 
 ```
 
-## Further Reading
+## Additional Information
 
-Most of the physical pins on the Galileo Gen2 Board can perform more than one function.  The GPIO device driver is used to "steer" signals through various multiplexers and level-shifters to accomplish this.  Here are some good references:
+Most of the physical pins on the Galileo Gen 2 board can perform more than one function. The GPIO device driver is used to "steer" signals through various multiplexers and level-shifters to accomplish this. For more information, see the following references:
 
-
-* [I2C Overview](http://en.wikipedia.org/wiki/I²C) Explains the Basics of I2C
-* [RGB Device Data Sheet](http://www.nxp.com/documents/data_sheet/PCA9633.pdf) Details for programming the LCD Backlight controller.
+* [I2C Overview](http://en.wikipedia.org/wiki/I²C) Explains the basics of I2C.
+* [RGB Device Data Sheet](http://www.nxp.com/documents/data_sheet/PCA9633.pdf) Details for programming the LCD backlight controller.
 * [LCD Device Data Sheet](https://www.sparkfun.com/datasheets/LCD/HD44780.pdf) Details for programming the LCD controller.
-* [Emutex Labs Getting Started With Intel Galileo Gen 2](http://www.emutexlabs.com/component/content/article?id=203:getting-started-with-intel-galileo-gen-2) This is a great page that describes how to use the board from Arduino or Linux.  VxWorks-7 follows what it says about Linux.
-* [Galileo Gen2 Schematics](http://download.intel.com/support/galileo/sb/galileo_fabh_schem_120514.pdf) for those like "Luke" that "use the source".   
+* [Emutex Labs Getting Started With Intel Galileo Gen 2](http://www.emutexlabs.com/component/content/article?id=203:getting-started-with-intel-galileo-gen-2) This is a great page that describes how to use the board from Arduino or Linux. (Use the documentation for Linux as a guideline for VxWorks 7.)
+* [Galileo Gen2 Schematics](http://download.intel.com/support/galileo/sb/galileo_fabh_schem_120514.pdf) (If you're like "Luke" and you want to "use the source".)  
 
 
