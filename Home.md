@@ -1,4 +1,4 @@
-# Galileo Gen2 I2C Bus Example
+# Galileo Gen 2 I2C Bus Example
 
 This example program demonstrates the use of the I2C bus on an Intel Galileo Gen 2 board. It uses the VxWorks 7 I2C interface to control an I2C LCD display.
 
